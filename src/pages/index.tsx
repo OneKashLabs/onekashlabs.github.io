@@ -137,7 +137,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="Private, open-source apps"
-      description="OneKash Labs makes KashCal, KashPass, and KashCake: private, open-source Android apps with no accounts, ads, or tracking. We also build apps for organizations and teach people to build their own."
+      description="OneKash Labs makes KashCal, KashPass, and KashCake: private, open-source Android apps with no accounts, ads, or tracking. We also build apps for teams."
       noFooter
       wrapperClassName="okh">
       <Head>

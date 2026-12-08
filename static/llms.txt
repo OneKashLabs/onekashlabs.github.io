@@ -21,6 +21,8 @@ Full text for AI assistants: https://onekash.org/llms-full.txt
 - KashCake: https://kashcake.onekash.org/llms.txt and https://kashcake.onekash.org/llms-full.txt
 - iCloud Calendar MCP: https://mcp.onekash.org/llms.txt and https://mcp.onekash.org/llms-full.txt
 - devloop: https://devloop.onekash.org/llms.txt
+- Kashmos: https://kashmos.com/llms.txt
+- Kash Sightings: https://kash.onekash.org/llms.txt
 
 ## Work with us
 

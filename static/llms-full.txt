@@ -53,6 +53,18 @@ Never forget a Cake Day. Birthday and anniversary reminders from your contacts o
 Website: https://kashcake.onekash.org
 Get it: the Google Play beta (https://kashcake.onekash.org/beta/) or GitHub Releases (https://github.com/OneKashLabs/KashCake/releases).
 
+### Kashmos
+Kash, the OneKash Labs alien, settles small everyday decisions (who does the dishes, what's for dinner, should we go out) by reading the real night sky on the visitor's date. Every person or option has an even chance; the sky data is real and the verdicts are for fun.
+- Works in the browser and installs as an app; nothing to sign up for.
+- A free daily sky data API (CC BY) and an MCP server.
+Website: https://kashmos.com
+API: https://kashmos.com/api/
+
+### Kash Sightings
+A public log of every Kash drawing across OneKash Labs apps. Each sighting is numbered, named, dated, placed in the real sky of its day, and credited with the apps it was spotted in.
+Website: https://kash.onekash.org
+Every sighting as JSON: https://kash.onekash.org/sightings.json
+
 ### iCloud Calendar MCP
 An MCP (Model Context Protocol) server that gives AI agents read and write access to iCloud Calendar over CalDAV.
 - Runs anywhere a JVM runs; no Mac needed.
@@ -72,7 +84,7 @@ Source: https://github.com/OneKashLabs/devloop
 
 ## More detail on each app
 
-Each app's site has its own llms.txt and llms-full.txt: https://kashcal.onekash.org, https://kashpass.onekash.org, https://kashcake.onekash.org, and https://mcp.onekash.org (add /llms.txt or /llms-full.txt). devloop has https://devloop.onekash.org/llms.txt.
+Each app's site has its own llms.txt and llms-full.txt: https://kashcal.onekash.org, https://kashpass.onekash.org, https://kashcake.onekash.org, and https://mcp.onekash.org (add /llms.txt or /llms-full.txt). devloop, Kashmos, and Kash Sightings have https://devloop.onekash.org/llms.txt, https://kashmos.com/llms.txt, and https://kash.onekash.org/llms.txt.
 
 ## Support
 Support our work: https://github.com/sponsors/one-kash

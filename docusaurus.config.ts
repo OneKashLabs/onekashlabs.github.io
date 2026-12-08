@@ -137,13 +137,13 @@ const config: Config = {
       {
         name: 'description',
         content:
-          'Android apps and developer tools from OneKash Labs: KashCal, KashPass, KashCake, and iCloud Calendar MCP. Free and open source, with no ads or tracking.',
+          'Private, open-source apps and developer tools from OneKash Labs: KashCal, KashPass, KashCake, Kashmos, iCloud Calendar MCP, and devloop. No ads or tracking.',
       },
       {property: 'og:site_name', content: 'OneKash Labs'},
       {property: 'og:image:width', content: '1200'},
       {property: 'og:image:height', content: '675'},
-      {property: 'og:image:alt', content: 'OneKash Labs: What should we build together? The KashCal, KashPass, KashCake, and iCloud Calendar MCP icons, a space for one more, and Kash waving.'},
-      {name: 'twitter:image:alt', content: 'OneKash Labs: What should we build together? The KashCal, KashPass, KashCake, and iCloud Calendar MCP icons, a space for one more, and Kash waving.'},
+      {property: 'og:image:alt', content: 'OneKash Labs: Kash is on a mission. It’s a private one. Kash waving beside the icons of KashCal, KashPass, KashCake, Kashmos, Kash Sightings, iCloud Calendar MCP, and devloop.'},
+      {name: 'twitter:image:alt', content: 'OneKash Labs: Kash is on a mission. It’s a private one. Kash waving beside the icons of KashCal, KashPass, KashCake, Kashmos, Kash Sightings, iCloud Calendar MCP, and devloop.'},
     ],
     colorMode: {respectPrefersColorScheme: true},
     navbar: {

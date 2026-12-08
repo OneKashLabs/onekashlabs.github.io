@@ -175,6 +175,13 @@ html.okh-page { scroll-padding-top: 84px; }
   .okh .night-kash { max-width: 200px; }
   .okh .places { grid-template-columns: minmax(0, 1fr); }
 }
+/* Phones: Kash gets its own corner of the app card, so it never sits on the name or the line. */
+@media (max-width: 520px) {
+  .okh .app .face { min-height: 0; padding: 22px 132px 22px 22px; }
+  .okh .app .kash { right: 10px; top: 22px; width: 118px; }
+  .okh .app h3 { font-size: 1.65rem; }
+  .okh .app .line { max-width: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   html.okh-page { scroll-behavior: auto; }
   .okh .app, .okh .tool { transition: none; }

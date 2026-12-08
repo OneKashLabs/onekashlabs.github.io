@@ -37,7 +37,9 @@ html.okh-page[data-theme='dark'], html.okh-page[data-theme='dark'] body { backgr
 /* Full width: the page sits in a flex column, where auto margins alone would shrink it to its content. */
 .okh .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
 
-/* Header */
+/* Header: stays at the top while the page scrolls; section links land below it. */
+html.okh-page { scroll-padding-top: 84px; }
+.okh .topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
 .okh .top { display: flex; align-items: center; gap: 28px; height: 72px; }
 .okh .name { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; text-decoration: none; margin-right: auto; white-space: nowrap; }
 .okh .name img { border-radius: 9px; }

@@ -147,8 +147,9 @@ export default function Home(): ReactNode {
         <meta property="og:title" content="OneKash Labs: private, open-source apps" />
       </Head>
 
-      <div className="wrap">
-        <header className="top">
+      {/* The top bar stays put while the page scrolls, as on every OneKash Labs site. */}
+      <header className="topbar">
+        <div className="wrap top">
           <a className="name" href="/">
             <img src={img('logo.svg')} alt="" width={34} height={34} />
             OneKash Labs
@@ -163,8 +164,10 @@ export default function Home(): ReactNode {
             Support our work
           </a>
           <NavbarColorModeToggle className="theme-toggle" />
-        </header>
+        </div>
+      </header>
 
+      <div className="wrap">
         <section className="opening">
           <div>
             <h1>

@@ -38,15 +38,16 @@ html.okh-page[data-theme='dark'], html.okh-page[data-theme='dark'] body { backgr
 .okh .wrap { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
 
 /* Header: stays at the top while the page scrolls; section links land below it. */
-html.okh-page { scroll-padding-top: 84px; }
+html.okh-page { scroll-padding-top: 72px; }
 .okh .topbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
-.okh .top { display: flex; align-items: center; gap: 28px; height: 72px; }
-.okh .name { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; text-decoration: none; margin-right: auto; white-space: nowrap; }
-.okh .name img { border-radius: 9px; }
-.okh .top nav { display: flex; gap: 24px; font-weight: 600; font-size: 0.98rem; }
+/* The same bar as the app sites: 60 px, a 32 px icon, the name at 20 px, links at 16 px. */
+.okh .top { display: flex; align-items: center; gap: 24px; height: 60px; }
+.okh .name { display: flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; margin-right: auto; white-space: nowrap; }
+.okh .name img { border-radius: 8px; }
+.okh .top nav { display: flex; gap: 24px; font-weight: 500; font-size: 1rem; }
 .okh .top nav a, .okh .top .support { text-decoration: none; white-space: nowrap; }
 .okh .top nav a:hover, .okh .top .support:hover { text-decoration: underline; }
-.okh .top .support { font-weight: 600; font-size: 0.98rem; color: var(--muted); }
+.okh .top .support { font-weight: 500; font-size: 1rem; }
 .okh .top .theme-toggle button { color: var(--ink); }
 
 /* Hero */

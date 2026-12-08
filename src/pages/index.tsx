@@ -151,7 +151,7 @@ export default function Home(): ReactNode {
       <header className="topbar">
         <div className="wrap top">
           <a className="name" href="/">
-            <img src={img('logo.svg')} alt="" width={34} height={34} />
+            <img src={img('logo.svg')} alt="" width={32} height={32} />
             OneKash Labs
           </a>
           <nav aria-label="Sections">

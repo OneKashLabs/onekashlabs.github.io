@@ -1,6 +1,6 @@
-import {useEffect, useState, type CSSProperties, type ReactNode} from 'react';
+import {useEffect, useState, type ReactNode} from 'react';
 import Head from '@docusaurus/Head';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Layout from '@theme/Layout';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
@@ -10,8 +10,11 @@ import '../css/home.css';
 const KASHCAL = 'https://kashcal.onekash.org';
 const KASHPASS = 'https://kashpass.onekash.org';
 const KASHCAKE = 'https://kashcake.onekash.org';
+const KASHMOS = 'https://kashmos.com';
+const SIGHTINGS = 'https://kash.onekash.org';
 const MCP = 'https://mcp.onekash.org';
 const DEVLOOP = 'https://devloop.onekash.org';
+const SPONSOR = 'https://github.com/sponsors/one-kash';
 
 /**
  * Returns the mailto link for an optional subject, built only after load so the address never
@@ -24,63 +27,117 @@ function useMail(): (subject?: string) => string {
     address ? `mailto:${address}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}` : '#';
 }
 
-function Phone(): ReactNode {
-  const img = (name: string) => useBaseUrl(`/home/${name}`);
-  return (
-    <div className="stage">
-      <div className="phone" role="group" aria-label="Apps by OneKash Labs, and a space for yours">
-        <div className="bezel">
-          <div className="island" aria-hidden="true" />
-          <div className="wall">
-            <div className="status" aria-hidden="true">
-              <span>9:41</span>
-              <span>
-                <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" /><rect x="5" y="5" width="3" height="7" rx="1" /><rect x="10" y="2" width="3" height="10" rx="1" /><rect x="15" y="0" width="3" height="12" rx="1" opacity=".4" /></svg>
-                <svg viewBox="0 0 16 12"><path d="M8 11.5 1 4a10 10 0 0 1 14 0z" /></svg>
-                <svg viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5" /><rect x="2" y="2" width="16" height="8" rx="2" /><rect x="23.5" y="4" width="2" height="4" rx="1" opacity=".5" /></svg>
-              </span>
-            </div>
-            <div className="grid">
-              <a className="slot" href={KASHCAL}><img src={img('kashcal.webp')} alt="" width={72} height={72} /><span>KashCal</span></a>
-              <a className="slot" href={KASHPASS}><img src={img('kashpass.webp')} alt="" width={72} height={72} /><span>KashPass</span></a>
-              <a className="slot" href={KASHCAKE}><img src={img('kashcake.webp')} alt="" width={72} height={72} /><span>KashCake</span></a>
-              <a className="slot" href={MCP}><img src={img('mcp.webp')} alt="" width={72} height={72} /><span>iCloud Calendar MCP</span></a>
-              <a className="slot" href={DEVLOOP}><img src={img('devloop.webp')} alt="" width={72} height={72} /><span>devloop</span></a>
-              <a className="slot mine" href="#talk"><div className="yours" aria-hidden="true">+</div><span>Yours?</span></a>
-            </div>
-            <img className="wallkash" src={img('kash-wave.webp')} alt="" />
-            <div className="dots" aria-hidden="true"><i /><i /></div>
-            <div className="dock" aria-hidden="true">
-              <span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg></span>
-              <span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" /></svg></span>
-              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>
-              <span><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" /><circle cx="12" cy="13.5" r="3.5" /><path d="M8 7l2-3h4l2 3" /></svg></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+type Pair = readonly [label: string, value: string];
+type App = {
+  id: 'cal' | 'pass' | 'cake';
+  name: string;
+  line: string;
+  site: string;
+  icon: string;
+  kash: string;
+  facts: readonly Pair[];
+  get: readonly Pair[];
+};
 
-/** The site's light and dark switch, the same control as on the app sites; the page has no navbar. */
-function ThemeToggle(): ReactNode {
-  return <NavbarColorModeToggle className="theme-toggle" />;
-}
+// The same four facts for every app, each taken from that app's own site.
+const APPS: readonly App[] = [
+  {
+    id: 'cal',
+    name: 'KashCal',
+    line: 'All your calendars in one app.',
+    site: KASHCAL,
+    icon: 'kashcal.webp',
+    kash: 'kash-mug.webp',
+    facts: [['Internet', 'Your calendars only'], ['Account', 'None'], ['Tracking', 'None'], ['License', 'Apache-2.0']],
+    get: [
+      ['Google Play', 'https://play.google.com/store/apps/details?id=org.onekash.kashcal'],
+      ['F-Droid', 'https://f-droid.org/packages/org.onekash.kashcal/'],
+      ['GitHub', 'https://github.com/KashCal/KashCal'],
+    ],
+  },
+  {
+    id: 'pass',
+    name: 'KashPass',
+    line: 'Your KeePass vault, on your phone.',
+    site: KASHPASS,
+    icon: 'kashpass.webp',
+    kash: 'kash-badge.webp',
+    facts: [['Internet', 'None'], ['Account', 'None'], ['Tracking', 'None'], ['License', 'AGPL-3.0']],
+    // Play installs need the test group first; the beta page walks through it.
+    get: [['Google Play', `${KASHPASS}/beta/`], ['GitHub', 'https://github.com/OneKashLabs/KashPass']],
+  },
+  {
+    id: 'cake',
+    name: 'KashCake',
+    line: 'Never forget a Cake Day.',
+    site: KASHCAKE,
+    icon: 'kashcake.webp',
+    kash: 'kash-cake.webp',
+    facts: [['Internet', 'None'], ['Account', 'None'], ['Tracking', 'None'], ['License', 'Apache-2.0']],
+    get: [['Google Play', `${KASHCAKE}/beta/`], ['GitHub', 'https://github.com/OneKashLabs/KashCake']],
+  },
+];
 
-const tile = (bar: string, ink: string) => ({'--tile': bar, '--tile-ink': ink}) as CSSProperties;
+type Offer = {name: string; who: string; what: string; action: string; subject: string; primary: boolean};
+
+const OFFERS: readonly Offer[] = [
+  {
+    name: 'Your own app',
+    who: 'Organizations that want an app under their own name',
+    what: 'Rebrand one of our apps with your name and the features you need, within its license',
+    action: 'Contact us',
+    subject: 'Your own app',
+    primary: true,
+  },
+  {
+    name: 'Our apps for your team',
+    who: 'Teams that want private tools they control',
+    what: 'Set them up and teach your team to run them',
+    action: 'Contact us',
+    subject: 'Our apps for your team',
+    primary: true,
+  },
+  {
+    name: 'App bootcamp',
+    who: 'Anyone who wants to build an app',
+    what: 'Teach you, from first screen to app store',
+    action: 'Join the waitlist',
+    subject: 'Bootcamp waitlist',
+    primary: false,
+  },
+];
+
+type Item = {name: string; line: string; href: string; icon: string | null};
+
+const TOOLS: readonly Item[] = [
+  {name: 'iCloud Calendar MCP', line: 'Connect AI to your iCloud Calendar.', href: MCP, icon: 'mcp.webp'},
+  {name: 'devloop', line: 'Spec, plan, and build, with independent review.', href: DEVLOOP, icon: 'devloop.webp'},
+  {name: 'Kashmos sky API', line: 'Daily sky data. Free under CC BY.', href: `${KASHMOS}/api/`, icon: 'kashmos.webp'},
+];
+
+// Every product, the same list the app sites show under "More from OneKash Labs".
+const EVERYTHING: readonly Item[] = [
+  {name: 'KashCal', line: 'All your calendars in one app.', href: KASHCAL, icon: 'kashcal.webp'},
+  {name: 'KashPass', line: 'Your KeePass vault, on your phone.', href: KASHPASS, icon: 'kashpass.webp'},
+  {name: 'KashCake', line: 'Never forget a Cake Day.', href: KASHCAKE, icon: 'kashcake.webp'},
+  {name: 'Kashmos', line: 'Let the cosmos decide.', href: KASHMOS, icon: 'kashmos.webp'},
+  // No app icon: its mark is the gold star on the night sky.
+  {name: 'Kash Sightings', line: 'Every Kash drawing, numbered and dated.', href: SIGHTINGS, icon: null},
+  {name: 'iCloud Calendar MCP', line: 'Connect AI to your iCloud Calendar.', href: MCP, icon: 'mcp.webp'},
+  {name: 'devloop', line: 'Spec, plan, and build, with independent review.', href: DEVLOOP, icon: 'devloop.webp'},
+];
 
 export default function Home(): ReactNode {
   const mail = useMail();
+  const url = useBaseUrlUtils().withBaseUrl;
+  const img = (name: string) => url(`/home/${name}`);
   // Plain ids aren't seen by the build's anchor check; the navbar and 404 footer link to these.
   const links = useBrokenLinks();
-  links.collectAnchor('apps');
-  links.collectAnchor('talk');
-  const img = (name: string) => useBaseUrl(`/home/${name}`);
+  for (const id of ['apps', 'work', 'developers', 'kash']) links.collectAnchor(id);
   return (
     <Layout
       title="Private, open-source apps"
-      description="OneKash Labs makes KashCal, KashPass, and KashCake: private, open-source Android apps. We also help you learn to build, customize, and run yours."
+      description="OneKash Labs makes KashCal, KashPass, and KashCake: private, open-source Android apps with no accounts, ads, or tracking. We also build apps for organizations and teach people to build their own."
       noFooter
       wrapperClassName="okh">
       <Head>
@@ -89,94 +146,205 @@ export default function Home(): ReactNode {
         <title>OneKash Labs: private, open-source apps</title>
         <meta property="og:title" content="OneKash Labs: private, open-source apps" />
       </Head>
-      <div className="top-sky">
-        <div className="wrap">
-          <header className="top">
-            <a className="name" href="/"><img src={img('logo.svg')} alt="" width={36} height={36} />OneKash Labs</a>
-            <div className="top-end">
-              <a className="mail" href={mail()}>Contact us</a>
-              <ThemeToggle />
-            </div>
-          </header>
-          <section className="hero">
-            <div>
-              <h1>What should we build together?</h1>
-              <p>We make private, open-source apps, and help you learn, customize, and run yours.</p>
-              <a className="btn" href="#talk">Start a project</a>
-            </div>
-            <Phone />
-          </section>
-        </div>
-      </div>
 
       <div className="wrap">
-        <section className="offers" aria-labelledby="offers-h">
-          <h2 id="offers-h">Bring your ideas.</h2>
-          <div className="tiles">
-            <a className="tile" style={tile('#4D96FF', '#1F5FA8')} href={mail('Bootcamp waitlist')}>
-              <h3>Learn to build your own app</h3>
-              <p>A bootcamp, from first screen to app store. Join the waitlist.</p>
-            </a>
-            <a className="tile" style={tile('#FF6B6B', '#C2354F')} href="#talk">
-              <h3>An open-source app, with your name on it</h3>
-              <p>Your colours and features, where the license allows.</p>
-            </a>
-            <a className="tile" style={tile('#6BCB77', '#2E7D3A')} href="#talk">
-              <h3>Our apps for your team</h3>
-              <p>You bring the team. We bring the apps and the know-how.</p>
-            </a>
+        <header className="top">
+          <a className="name" href="/">
+            <img src={img('logo.svg')} alt="" width={34} height={34} />
+            OneKash Labs
+          </a>
+          <nav aria-label="Sections">
+            <a href="#apps">Apps</a>
+            <a href="#work">Work with us</a>
+            <a href="#developers">Developers</a>
+            <a href="#kash">Kash</a>
+          </nav>
+          <a className="support" href={SPONSOR}>
+            Support our work
+          </a>
+          <NavbarColorModeToggle className="theme-toggle" />
+        </header>
+
+        <section className="opening">
+          <div>
+            <h1>
+              Kash is on a mission.
+              <br /> It’s a private one.
+            </h1>
+            <p>Want in? Start with an app.</p>
+            <div className="btns">
+              <a className="btn solid" href="#apps">
+                See the apps
+              </a>
+              <a className="btn" href="#work">
+                Work with us
+              </a>
+            </div>
+          </div>
+          <img className="hero-kash" src={img('kash-hero.webp')} alt="Kash, the OneKash Labs alien, waving" width={440} height={420} />
+        </section>
+
+        <section className="part" id="apps" aria-labelledby="apps-h">
+          <h2 id="apps-h">Our apps</h2>
+          <div className="apps">
+            {APPS.map((app) => (
+              <article key={app.id} className={`app ${app.id}`}>
+                <div className="face">
+                  <img className="icon" src={img(app.icon)} alt="" width={48} height={48} />
+                  <h3>
+                    {/* This link covers the whole card; the store links sit above it. */}
+                    <a className="site" href={app.site}>
+                      {app.name}
+                    </a>
+                  </h3>
+                  <p className="line">{app.line}</p>
+                  <img className="kash" src={img(app.kash)} alt="" width={190} height={181} loading="lazy" decoding="async" />
+                </div>
+                <dl>
+                  {app.facts.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="get">
+                  {app.get.map(([label, href]) => (
+                    <a key={label} href={href}>
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
       </div>
 
-      <section className="built" id="apps">
+      <section className="band" id="work" aria-labelledby="work-h">
         <div className="wrap">
-          <h2>Apps you can use today.</h2>
-          <p className="lead">Open source, no ads, and nothing collected.</p>
-          <div className="fan">
-            <figure className="cal">
-              <figcaption><a href={KASHCAL}><img src={img('kashcal.webp')} alt="" width={32} height={32} loading="lazy" decoding="async" />KashCal</a></figcaption>
-              <div className="device"><img src={img('screen-kashcal.webp')} width={720} height={1600} loading="lazy" decoding="async" alt="KashCal's week view" /></div>
-            </figure>
-            <figure className="pass">
-              <figcaption><a href={KASHPASS}><img src={img('kashpass.webp')} alt="" width={32} height={32} loading="lazy" decoding="async" />KashPass</a></figcaption>
-              <div className="device"><img src={img('screen-kashpass.webp')} width={720} height={1600} loading="lazy" decoding="async" alt="KashPass's entry list" /></div>
-            </figure>
-            <figure className="cake">
-              <figcaption><a href={KASHCAKE}><img src={img('kashcake.webp')} alt="" width={32} height={32} loading="lazy" decoding="async" />KashCake</a></figcaption>
-              <div className="device"><img src={img('screen-kashcake.webp')} width={720} height={1600} loading="lazy" decoding="async" alt="KashCake's list of upcoming dates" /></div>
-            </figure>
+          <h2 id="work-h">Work with us</h2>
+          <div className="offers">
+            {OFFERS.map((offer) => (
+              <article key={offer.name} className="offer">
+                <div className="face">
+                  <h3>{offer.name}</h3>
+                </div>
+                <dl>
+                  <div>
+                    <dt>For</dt>
+                    <dd>{offer.who}</dd>
+                  </div>
+                  <div>
+                    <dt>We</dt>
+                    <dd>{offer.what}</dd>
+                  </div>
+                </dl>
+                <div className="go">
+                  <a className={offer.primary ? 'btn solid' : 'btn'} href={mail(offer.subject)}>
+                    {offer.action}
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
-          <p className="tool">
-            <img src={img('mcp.webp')} alt="" width={40} height={40} loading="lazy" decoding="async" />
-            <span><a href={MCP}><strong>iCloud Calendar MCP</strong></a>: calendar access for AI agents.</span>
-          </p>
-          <p className="tool">
-            <img src={img('devloop.webp')} alt="" width={40} height={40} loading="lazy" decoding="async" />
-            <span><a href={DEVLOOP}><strong>devloop</strong></a>: a test-driven loop for coding agents, with independent review.</span>
-          </p>
+          <div className="how">
+            <h3>How a project works</h3>
+            <ol>
+              <li>Tell us what you need.</li>
+              <li>We agree on scope and price.</li>
+              <li>We build it, set it up, and hand it over.</li>
+            </ol>
+          </div>
         </div>
       </section>
 
-      <section className="talkband">
+      <div className="wrap">
+        <section className="part" id="developers" aria-labelledby="dev-h">
+          <h2 id="dev-h">For developers</h2>
+          <div className="tools">
+            {TOOLS.map((tool) => (
+              <a key={tool.name} className="tool" href={tool.href}>
+                {tool.icon && <img src={img(tool.icon)} alt="" width={44} height={44} loading="lazy" decoding="async" />}
+                <span>
+                  <strong>{tool.name}</strong>
+                  <span>{tool.line}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="night" id="kash" aria-labelledby="kash-h">
         <div className="wrap">
-          <div className="talk" id="talk">
-            <div>
-              <h2>Let's build it.</h2>
-              <a className="btn" href={mail()}>Contact us</a>
+          <img
+            className="night-kash"
+            src={img('kash-space.webp')}
+            alt="Kash cheering, with space showing through Kash's belly"
+            width={400}
+            height={382}
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <h2 id="kash-h">Meet Kash</h2>
+            <p className="lead">Kash is a furry alien who lives in orbit and appears in every app we make.</p>
+            <div className="places">
+              <a className="place" href={KASHMOS}>
+                <strong>
+                  <img src={img('kashmos.webp')} alt="" width={32} height={32} loading="lazy" decoding="async" />
+                  Kashmos
+                </strong>
+                <span>Kash settles small decisions by reading the real night sky.</span>
+              </a>
+              <a className="place" href={SIGHTINGS}>
+                <strong>
+                  <span className="star" aria-hidden="true">
+                    ✦
+                  </span>
+                  Kash Sightings
+                </strong>
+                <span>Every Kash drawing, numbered and dated.</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <footer>
-        <div className="wrap foot">
-          <div className="foot-row">
-            <a className="name small" href="/"><img src={img('logo.svg')} alt="" width={28} height={28} />OneKash Labs</a>
-            <a className="sponsor" href="https://github.com/sponsors/one-kash">Support our work</a>
-          </div>
+      <footer className="foot">
+        <div className="wrap">
+        <section className="more" aria-labelledby="more-h">
+          <h2 id="more-h">Everything we make</h2>
+          <ul>
+            {EVERYTHING.map((item) => (
+              <li key={item.name}>
+                <a className="more-item" href={item.href}>
+                  {item.icon ? (
+                    <img src={img(item.icon)} alt="" width={40} height={40} loading="lazy" decoding="async" />
+                  ) : (
+                    <span className="star-tile" aria-hidden="true">
+                      ✦
+                    </span>
+                  )}
+                  <span>
+                    <strong>{item.name}</strong>
+                    <span>{item.line}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <div className="base">
+          <nav aria-label="OneKash Labs">
+            <a href={mail()}>Contact us</a>
+            <a href="https://github.com/OneKashLabs">GitHub</a>
+            <a href={SPONSOR}>Support our work</a>
+          </nav>
           <AskAbout />
-          <p className="copy">© 2026 OneKash Labs</p>
+          <p>Built with love in Austin by OneKash Labs.</p>
+        </div>
         </div>
       </footer>
     </Layout>
